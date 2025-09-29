@@ -1,4 +1,5 @@
-﻿namespace AcademiaDoZe.Presentation.AppMaui
+﻿//Letícia Stefanie Maciel Silva
+namespace AcademiaDoZe.Presentation.AppMaui
 {
     public partial class MainPage : ContentPage
     {

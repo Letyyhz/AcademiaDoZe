@@ -1,4 +1,5 @@
-﻿using AcademiaDoZe.Presentation.AppMaui.Views;
+﻿//Letícia Stefanie Maciel Silva
+using AcademiaDoZe.Presentation.AppMaui.Views;
 namespace AcademiaDoZe.Presentation.AppMaui
 {
     public partial class AppShell : Shell

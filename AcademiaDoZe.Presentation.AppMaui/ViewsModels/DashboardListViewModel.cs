@@ -1,4 +1,5 @@
-﻿using AcademiaDoZe.Application.Interfaces;
+﻿//Letícia Stefanie Maciel Silva
+using AcademiaDoZe.Application.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
 {
@@ -24,41 +25,40 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             _matriculaService = matriculaService;
             Title = "Dashboard";
         }
-    
-            [RelayCommand]
-            private async Task LoadDashboardDataAsync()
+        [RelayCommand]
+        private async Task LoadDashboardDataAsync()
+        {
+            if (IsBusy)
+                return;
+            try
             {
-                if (IsBusy)
-                    return;
-                try
-                {
-                    IsBusy = true;
-                    var logradourosTask = _logradouroService.ObterTodosAsync();
-                    var logradouros = new List<object>();
-                    try { logradouros = (await logradourosTask).ToList<object>(); }
-                    catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar logradouros: {ex.Message}", "OK"); }
-                    TotalLogradouros = logradouros.Count;
-                    var alunosTask = _alunoService.ObterTodosAsync();
-                    var alunos = new List<object>();
-                    try { alunos = (await alunosTask).ToList<object>(); }
-                    catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar alunos: {ex.Message}", "OK"); }
-                    TotalAlunos = alunos.Count;
-                    var colaboradoresTask = _colaboradorService.ObterTodosAsync();
-                    var colaboradores = new List<object>();
-                    try { colaboradores = (await colaboradoresTask).ToList<object>(); }
-                    catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar colaboradores: {ex.Message}", "OK"); }
-                    TotalColaboradores = colaboradores.Count;
-                    var matriculasTask = _matriculaService.ObterTodasAsync();
-                    var matriculas = new List<object>();
-                    try { matriculas = (await matriculasTask).ToList<object>(); }
-                    catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar matrículas: {ex.Message}", "OK"); }
-                    TotalMatriculas = matriculas.Count;
-                }
-                finally
-                {
-                    IsBusy = false;
-                }
+                IsBusy = true;
+                var logradourosTask = _logradouroService.ObterTodosAsync();
+                var logradouros = new List<object>();
+                try { logradouros = (await logradourosTask).ToList<object>(); }
+                catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar logradouros: {ex.Message}", "OK"); }
+                TotalLogradouros = logradouros.Count;
+                var alunosTask = _alunoService.ObterTodosAsync();
+                var alunos = new List<object>();
+                try { alunos = (await alunosTask).ToList<object>(); }
+                catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar alunos: {ex.Message}", "OK"); }
+                TotalAlunos = alunos.Count;
+                var colaboradoresTask = _colaboradorService.ObterTodosAsync();
+                var colaboradores = new List<object>();
+                try { colaboradores = (await colaboradoresTask).ToList<object>(); }
+                catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar colaboradores: {ex.Message}", "OK"); }
+                TotalColaboradores = colaboradores.Count;
+                var matriculasTask = _matriculaService.ObterTodasAsync();
+                var matriculas = new List<object>();
+                try { matriculas = (await matriculasTask).ToList<object>(); }
+                catch (Exception ex) { await Shell.Current.DisplayAlert("Erro", $"Erro ao carregar matrículas: {ex.Message}", "OK"); }
+                TotalMatriculas = matriculas.Count;
             }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
         [RelayCommand]
         private async Task NavigateToLogradourosAsync() => await Shell.Current.GoToAsync("//logradouros");
         [RelayCommand]

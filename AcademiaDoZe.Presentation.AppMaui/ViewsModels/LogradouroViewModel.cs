@@ -1,4 +1,5 @@
-﻿using AcademiaDoZe.Application.DTOs;
+﻿//Letícia Stefanie Maciel Silva
+using AcademiaDoZe.Application.DTOs;
 using AcademiaDoZe.Application.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
@@ -52,6 +53,8 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             _logradouroService = logradouroService;
             Title = "Detalhes do Logradouro";
         }
+        // Incluir os Métodos aqui
+
         public async Task InitializeAsync()
         {
             if (LogradouroId > 0)
@@ -66,11 +69,14 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 Title = "Novo Logradouro";
             }
         }
+
+
         [RelayCommand]
         private async Task CancelAsync()
         {
             await Shell.Current.GoToAsync("..");
         }
+
         [RelayCommand]
         private async Task LoadLogradouroAsync()
         {
@@ -96,6 +102,9 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsBusy = false;
             }
         }
+
+
+
         [RelayCommand]
         private async Task SearchByCepAsync()
         {
@@ -127,6 +136,7 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsBusy = false;
             }
         }
+
         [RelayCommand]
         private async Task SaveLogradouroAsync()
         {
@@ -155,13 +165,15 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert("Erro", $"Erro ao salvar logradouro: {ex.Message}", "OK");
+                await Shell.Current.DisplayAlert("Erro", $"Erro ao salvar logradouro: {ex}", "OK");
             }
             finally
             {
                 IsBusy = false;
             }
         }
+
+
         private static bool ValidateLogradouro(LogradouroDTO logradouro)
         {
             const string validationTitle = "Validação";
@@ -197,6 +209,5 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             }
             return true;
         }
-
     }
 }

@@ -1,4 +1,5 @@
-﻿using AcademiaDoZe.Application.DTOs;
+﻿//Letícia Stefanie Maciel Silva
+using AcademiaDoZe.Application.DTOs;
 using AcademiaDoZe.Application.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
@@ -24,6 +25,8 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             _logradouroService = logradouroService;
             Title = "Logradouros";
         }
+        // Incluir os Métodos com [RelayCommand]
+
         [RelayCommand]
         private async Task AddLogradouroAsync()
         {
@@ -61,6 +64,7 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             IsRefreshing = true;
             await LoadLogradourosAsync();
         }
+
         [RelayCommand]
         private async Task SearchLogradourosAsync()
         {
@@ -119,6 +123,7 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsBusy = false;
             }
         }
+
         [RelayCommand]
         private async Task LoadLogradourosAsync()
         {
@@ -160,6 +165,7 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsRefreshing = false;
             }
         }
+
         [RelayCommand]
         private async Task DeleteLogradouroAsync(LogradouroDTO logradouro)
         {
@@ -195,6 +201,5 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsBusy = false;
             }
         }
-
     }
 }
