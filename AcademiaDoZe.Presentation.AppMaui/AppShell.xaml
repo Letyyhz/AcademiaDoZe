@@ -20,6 +20,13 @@
         <ShellContent ContentTemplate="{DataTemplate views:LogradouroListPage}"
             Route="logradouros" />
     </FlyoutItem>
+    
+    <FlyoutItem Title="Colaboradores">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe7fd;" />
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate views:ColaboradorListPage}" Route="colaboradores" />
+    </FlyoutItem>
 
     <FlyoutItem Title="Configurações">
         <FlyoutItem.Icon>
@@ -27,6 +34,7 @@
         </FlyoutItem.Icon>
         <ShellContent ContentTemplate="{DataTemplate views:ConfigPage}" Route="configuracoes"/>
     </FlyoutItem>
+
     <!--
     <TabBar>
     <ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardListPage}" Route="dashboard" />
