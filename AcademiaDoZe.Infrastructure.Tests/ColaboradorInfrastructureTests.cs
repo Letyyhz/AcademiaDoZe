@@ -23,7 +23,7 @@ namespace AcademiaDoZe.Infrastructure.Tests
             Logradouro? logradouro = await repoLogradouroObterPorId.ObterPorId(logradouroId);
             // cria um arquivo de exemplo
 
-            Arquivo arquivo = Arquivo.Criar(new byte[] { 1, 2, 3 },".pdf");
+            Arquivo arquivo = Arquivo.Criar(new byte[] { 1, 2, 3 }, ".pdf");
 
             var _cpf = "12345678900";
             // verifica se cpf já existe
@@ -43,7 +43,7 @@ namespace AcademiaDoZe.Infrastructure.Tests
             "123",
             "complemento casa",
             logradouro!,
-            
+
 
             new DateOnly(2024, 05, 04),
             ETipoColaboradorEnum.Administrador,
@@ -55,7 +55,7 @@ namespace AcademiaDoZe.Infrastructure.Tests
             var repoColaboradorAdicionar = new ColaboradorRepository(ConnectionString, DatabaseType);
             var colaboradorInserido = await repoColaboradorAdicionar.Adicionar(colaborador);
             Assert.NotNull(colaboradorInserido);
-            Assert.True(colaboradorInserido.Id > 0);         
+            Assert.True(colaboradorInserido.Id > 0);
         }
         [Fact]
         public async Task Colaborador_ObterPorCpf_Atualizar()
@@ -63,10 +63,11 @@ namespace AcademiaDoZe.Infrastructure.Tests
             var _cpf = "12345678900";
             Arquivo arquivo = Arquivo.Criar(new byte[] { 1, 2, 3 }, ".pdf");
             var repoColaboradorObterPorCpf = new ColaboradorRepository(ConnectionString, DatabaseType);
-            var colaboradorExistente = await repoColaboradorObterPorCpf.ObterPorCpf(_cpf);
-            Assert.NotNull(colaboradorExistente);
+            var colaboradoresExistentes = await repoColaboradorObterPorCpf.ObterPorCpf(_cpf);
+            Assert.NotNull(colaboradoresExistentes);
 
             // criar novo colaborador com os mesmos dados, editando o que quiser
+            var colaboradorExistente = colaboradoresExistentes.First();
             var colaboradorAtualizado = Colaborador.Criar(
 
             "zé dos testes 123",
@@ -101,10 +102,11 @@ namespace AcademiaDoZe.Infrastructure.Tests
         {
             var _cpf = "12345678900";
             var repoColaboradorObterPorCpf = new ColaboradorRepository(ConnectionString, DatabaseType);
-            var colaboradorExistente = await repoColaboradorObterPorCpf.ObterPorCpf(_cpf);
-            Assert.NotNull(colaboradorExistente);
+            var colaboradoresExistentes = await repoColaboradorObterPorCpf.ObterPorCpf(_cpf);
+            Assert.NotNull(colaboradoresExistentes);
 
             // Remover
+            var colaboradorExistente = colaboradoresExistentes.First();
             var repoColaboradorRemover = new ColaboradorRepository(ConnectionString, DatabaseType);
             var resultadoRemover = await repoColaboradorRemover.Remover(colaboradorExistente.Id);
             Assert.True(resultadoRemover);

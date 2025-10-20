@@ -50,11 +50,16 @@ Title="{Binding Title}">
                     </StackLayout>
                     <StackLayout Spacing="5">
                         <Label Text="Email"/>
-                        <Entry Text="{Binding Colaborador.Email}" Placeholder="Digite o email..." Keyboard="Email"/>
+                        <Entry x:Name="EmailEntry" Text="{Binding Colaborador.Email}" Placeholder="Digite o email..." Keyboard="Email" Unfocused="OnEmailUnfocused" />
+                        <Label x:Name="EmailErrorLabel" Text="Formato de e-mail inválido. Use nome@dominio.com" TextColor="Red" FontSize="12" IsVisible="False" />
                     </StackLayout>
                     <StackLayout Spacing="5">
                         <Label Text="Foto"/>
-                        <Image Source="{Binding Colaborador.Foto, Converter={StaticResource FotoToImageSourceConverter}}" Aspect="AspectFill" HeightRequest="120" WidthRequest="120"/>
+                        <Image Source="{Binding Colaborador.Foto, Converter={StaticResource FotoToImageSourceConverter}}" Aspect="AspectFill" HeightRequest="120" WidthRequest="120">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelecionarFotoCommand}" NumberOfTapsRequired="1" />
+                            </Image.GestureRecognizers>
+                        </Image>
                         <Button Text="Selecionar Imagem" Command="{Binding SelecionarFotoCommand}" Style="{StaticResource ButtonPrimary}" >
                             <Button.ImageSource>
                                 <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe226;" />
@@ -63,7 +68,6 @@ Title="{Binding Title}">
                     </StackLayout>
                 </StackLayout>
             </Border>
-
             <!-- Endereço -->
 
             <Border Style="{StaticResource CardBorder}" Margin="15,10">
@@ -103,7 +107,6 @@ Title="{Binding Title}">
                     </StackLayout>
                 </StackLayout>
             </Border>
-
             <!-- Dados de Trabalho -->
 
             <Border Style="{StaticResource CardBorder}" Margin="15,10">
@@ -149,9 +152,7 @@ Title="{Binding Title}">
                     </Button.ImageSource>
                 </Button>
             </Grid>
-            
             <!-- Loading Indicator -->
-            
             <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" VerticalOptions="Center" HorizontalOptions="Center"/>
 
         </StackLayout>

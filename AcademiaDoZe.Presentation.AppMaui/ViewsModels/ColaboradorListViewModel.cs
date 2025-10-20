@@ -1,6 +1,7 @@
 ﻿//Letícia Stefanie Maciel Silva
 using AcademiaDoZe.Application.DTOs;
 using AcademiaDoZe.Application.Interfaces;
+using AcademiaDoZe.Domain.Entities;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
@@ -38,6 +39,8 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             _colaboradorService = colaboradorService;
             Title = "Colaboradores";
         }
+        // métodos de comando
+
         [RelayCommand]
         private async Task AddColaboradorAsync()
         {
@@ -70,6 +73,7 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
             IsRefreshing = true;
             await LoadColaboradoresAsync();
         }
+
         [RelayCommand]
         private async Task SearchColaboradoresAsync()
         {
@@ -102,11 +106,11 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 }
                 else if (SelectedFilterType == "CPF")
                 {
-                    var colaborador = await _colaboradorService.ObterPorCpfAsync(SearchText);
+                    // ObterPorCpfAsync agora retorna IEnumerable<ColaboradorDTO>
 
-                    if (colaborador != null)
+                    var colaboradores = await _colaboradorService.ObterPorCpfAsync(SearchText) ?? Enumerable.Empty<ColaboradorDTO>();
 
-                        resultados = new[] { colaborador };
+                    resultados = colaboradores;
                 }
                 // Atualiza a coleção na thread principal
 
@@ -129,6 +133,7 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsBusy = false;
             }
         }
+
         [RelayCommand]
         private async Task LoadColaboradoresAsync()
         {
@@ -170,6 +175,7 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsRefreshing = false;
             }
         }
+
         [RelayCommand]
         private async Task DeleteColaboradorAsync(ColaboradorDTO colaborador)
         {
@@ -205,6 +211,5 @@ namespace AcademiaDoZe.Presentation.AppMaui.ViewModels
                 IsBusy = false;
             }
         }
-
     }
 }

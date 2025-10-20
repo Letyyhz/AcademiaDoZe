@@ -9,15 +9,13 @@ namespace AcademiaDoZe.Presentation.AppMaui
             InitializeComponent();
             RegisterRoutes();
         }
-        // O Routing.RegisterRoute é necessário para que o Shell do MAUI reconheça e permita a navegação
-        // para páginas que não estão diretamente no TabBar ou Flyout,
 
-        // como páginas de detalhe, edição ou cadastro.
         private static void RegisterRoutes()
 
         {
             Routing.RegisterRoute("logradouro", typeof(LogradouroPage));
             Routing.RegisterRoute("colaborador", typeof(ColaboradorPage));
+            Routing.RegisterRoute("aluno", typeof(AlunoPage));
         }
     }
 }

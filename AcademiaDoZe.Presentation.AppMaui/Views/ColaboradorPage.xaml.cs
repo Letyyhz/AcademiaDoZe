@@ -18,4 +18,5 @@ public partial class ColaboradorPage : ContentPage
             await viewModel.InitializeAsync();
         }
     }
+
 }
